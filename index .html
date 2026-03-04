@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東方靈侍 - 史閣</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #F7F5F2;
+  --ui-bg: #FFFDF9;
+  --border: #D9C5B4;
+  --text: #2A2A2A;
+  --text-light: #7B6B5E;
+  --accent: #A05A50;
+  --menu-width: 180px;
+}
+
+body {
+  font-family: "楷體", "STKaiti", "KaiTi", "Noto Serif TC", serif;
+  font-weight: 500;
+  background: var(--bg);
+  color: var(--text);
+  background-image: url("https://picsum.photos/id/175/1920/1080");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+h1, h2, .btn {
+  font-family: "楷體", "STKaiti", "KaiTi", serif;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.left-menu {
+  width: var(--menu-width);
+  background: rgba(255,253,249,0.94);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-item {
+  padding: 14px 20px;
+  font-size: 16px;
+  font-family: "楷體", "STKaiti", "KaiTi", serif;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.menu-item.active {
+  border-left: 3px solid var(--accent);
+  background: rgba(160,90,80,0.06);
+  color: var(--accent);
+}
+.menu-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.main-container {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.center-area {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  background: rgba(255,253,249,0.9);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-light);
+}
+.resource {
+  display: flex;
+  gap: 16px;
+}
+.res-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.res-item::before {
+  content: "•";
+  color: var(--accent);
+}
+
+.card {
+  background: rgba(255,253,249,0.92);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-size: 14px;
+}
+.form-group select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-family: "楷體", serif;
+  font-size: 14px;
+}
+
+.btn {
+  padding: 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-block {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.preview-box {
+  width: 100%;
+  height: 380px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  margin-top: 20px;
+  overflow: hidden;
+}
+.preview-box img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* 登录弹窗样式 ———— 新加 */
+.auth-modal {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+.auth-box {
+  background: #fffdf9;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 90%; max-width: 380px;
+  padding: 30px;
+}
+.auth-box h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+.auth-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: "楷體", serif;
+}
+.auth-switch {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="main-container">
+  <div class="left-menu">
+    <div class="menu-item" onclick="showPage(event,'shige')">史閣</div>
+    <div class="menu-item active" onclick="showPage('huanling')">喚靈</div>
+    <div class="menu-item" onclick="showPage('chuxun')">出巡</div>
+    <div class="menu-item" onclick="showPage('lilian')">歷練</div>
+    <div class="menu-item">靈侍一覽</div>
+    <div class="menu-item">正史回想</div>
+    <div class="menu-item">背包</div>
+    <div class="menu-item">商店</div>
+    <div class="menu-item">設定</div>
+  </div>
+
+  <div class="center-area">
+    <div class="top-bar">
+      <div class="user">守史人：周先生</div>
+      <div class="resource">
+        <div class="res-item">史料 1250</div>
+        <div class="res-item">銅錢 6840</div>
+        <div class="res-item">靈玉 0</div>
+      </div>
+    </div>
+
+    <div id="shige" class="page card">
+      <h2>歡迎來到史閣</h2>
+      <div class="preview-box" id="mainPreview">當前靈侍展示區</div>
+    </div>
+
+    <div id="huanling" class="page card active">
+      <h2>喚靈 · 生成歷史靈侍</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>朝代</label>
+          <select id="dynasty">
+            <option>周</option><option>秦</option><option>漢</option><option>三國</option>
+            <option>晉</option><option>隋</option><option>唐</option><option>宋</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>類型</label>
+          <select id="type">
+            <option>凡人</option><option>名臣</option><option>武將</option>
+            <option>仙子</option><option>神祇</option><option>靈妖</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>屬性</label>
+          <select id="job">
+            <option>文臣</option><option>武將</option><option>俠客</option>
+            <option>才女</option><option>方士</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>性別</label>
+          <select id="gender">
+            <option>男</option><option>女</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>畫風</label>
+          <select id="style">
+            <option>工筆</option><option>水墨</option><option>宋畫</option>
+            <option>國風二次元</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>稀有度</label>
+          <select id="rare">
+            <option>凡品</option><option>良品</option><option>优品</option>
+            <option>極品</option><option>神品</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn btn-block" onclick="callHuanLing()">開始喚靈（真·AI生成）</div>
+      <div class="preview-box" id="preview">靈侍生成預覽區</div>
+    </div>
+
+    <div id="chuxun" class="page card">
+      <h2>出巡 · 遠征</h2>
+      <div class="preview-box">派遣靈侍掛機探索</div>
+    </div>
+
+    <div id="lilian" class="page card">
+      <h2>歷練 · 內番</h2>
+      <div class="preview-box">習武 / 讀史 / 休憩</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 你自己的 Cloudflare Worker 地址
+const API_BASE = "https://dark-recipe-94be.zhouyelv.workers.dev";
+
+
+
+// ———— 以下全部是新加的登录逻辑 ————
+let isLogin = false;
+let token = localStorage.getItem("token");
+let username = localStorage.getItem("username");
+let isRegisterMode = false;
+
+// 一进来就检查是否登录
+checkLogin();
+
+function checkLogin() {
+  if (token && username) {
+    isLogin = true;
+   // document.getElementById("userInfo").innerText = "守史人：" + username;
+  } else {
+    showAuth();
+  }
+}
+
+// 显示登录弹窗
+/*function showAuth() {
+  document.getElementById("authModal").style.display = "flex";
+}*/
+
+function showAuth() {
+  const modal = document.getElementById("authModal");
+  if (modal) {
+    modal.style.display = "flex";
+  }
+}
+
+
+// 切换注册/登录
+function toggleAuthMode() {
+  isRegisterMode = !isRegisterMode;
+  document.getElementById("authTitle").innerText = isRegisterMode ? "注册" : "登录";
+}
+
+// 执行登录/注册
+async function doAuth() {
+  const user = document.getElementById("authUser").value.trim();
+  const pwd = document.getElementById("authPwd").value.trim();
+  if (!user || !pwd) {
+    alert("请输入用户名和密码");
+    return;
+  }
+
+  const url = isRegisterMode ? API_BASE + "/register" : API_BASE + "/login";
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: user, password: pwd })
+    });
+    const data = await res.json();
+
+    /*if (data.success) {
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("username", user);
+      alert(isRegisterMode ? "注册成功" : "登录成功");
+      location.reload();
+    } else {
+      alert(data.msg || "操作失败");
+    }*/
+    if (data.success) {
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("username", user);
+    
+      token = data.token;
+      username = user;
+      isLogin = true;
+    
+      document.getElementById("authModal").style.display = "none";
+    }
+  } catch (e) {
+    alert("网络错误");
+  }
+}
+
+/*function showPage(id) {
+  document.querySelectorAll('.page').forEach(e => e.classList.remove('active'))
+  document.getElementById(id).classList.add('active')
+  document.querySelectorAll('.menu-item').forEach(e => e.classList.remove('active'))
+  event.target.classList.add('active')
+}*/
+
+function showPage(e, id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+  document.getElementById(id).classList.add('active')
+  document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'))
+  e.target.classList.add('active')
+}
+
+
+// 真正调用 FAL + Cloudflare Worker，在页面内显示图片
+async function callHuanLing() {
+  
+   // ———— 新加：没登录就弹窗 ————
+   if (!isLogin) {
+    showAuth();
+    return;
+  }
+
+  const preview = document.getElementById('preview');
+  const mainPreview = document.getElementById('mainPreview');
+  
+  preview.innerHTML = "喚靈中，請稍候...";
+
+  const dynasty = document.getElementById('dynasty').value;
+  const type = document.getElementById('type').value;
+  const job = document.getElementById('job').value;
+  const gender = document.getElementById('gender').value;
+  const style = document.getElementById('style').value;
+  const rare = document.getElementById('rare').value;
+
+  // 东方灵侍专业提示词
+  const prompt = `
+    ${dynasty} dynasty ${gender} ${job} ${type}, 
+    ${style} style, Chinese painting, elegant, masterpiece, 
+    8k, character portrait, ethereal, ${rare}
+  `.trim().replace(/\s+/g, ' ');
+
+  try {
+    const res = await fetch(API_BASE + "/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json",  "x-auth-token": token },
+      body: JSON.stringify({
+        prompt: prompt,
+        username: "lingshi",
+        tags: [dynasty, type, job, gender, style, rare]
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.url) {
+      preview.innerHTML = "喚靈失敗";
+      return;
+    }
+
+    const imageUrl = API_BASE + data.url;
+    preview.innerHTML = `<img src="${imageUrl}" alt="靈侍">`;
+    mainPreview.innerHTML = `<img src="${imageUrl}" style="width:100%;height:100%;object-fit:contain">`;
+
+  } catch (e) {
+    preview.innerHTML = "網絡異常，喚靈失敗";
+    console.error(e);
+  }
+}
+</script>
+
+<!-- 登录/注册弹窗 ———— 新加 -->
+<div id="authModal" class="auth-modal" style="display:none;">
+  <div class="auth-box">
+    <h2 id="authTitle">登录</h2>
+    <input id="authUser" class="auth-input" placeholder="用户名">
+    <input id="authPwd" class="auth-input" type="password" placeholder="密码">
+    <button class="btn btn-block" onclick="doAuth()">确认</button>
+    <div class="auth-switch" onclick="toggleAuthMode()">切换 注册/登录</div>
+  </div>
+</div>
+</body>
+</html>
